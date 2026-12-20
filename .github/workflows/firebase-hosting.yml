@@ -1,0 +1,31 @@
+name: Publicar Lingo en Firebase
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Extraer la versión preparada
+        run: |
+          mkdir release
+          unzip -q Lingo-Firebase-Hosting.zip -d release
+
+      - name: Publicar en Firebase Hosting
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_LINGO_1F174 }}
+          projectId: lingo-1f174
+          channelId: live
+          entryPoint: release
+
