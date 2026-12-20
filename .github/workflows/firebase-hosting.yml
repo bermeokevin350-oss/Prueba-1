@@ -17,6 +17,7 @@ jobs:
 
       - name: Extraer la versión preparada
         run: |
+          cat release-parts/part-* | base64 -d > Lingo-Firebase-Hosting.zip
           mkdir release
           unzip -q Lingo-Firebase-Hosting.zip -d release
 
